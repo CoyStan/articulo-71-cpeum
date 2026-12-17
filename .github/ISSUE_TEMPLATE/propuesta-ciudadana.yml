@@ -1,0 +1,74 @@
+name: Propuesta ciudadana de reforma
+description: Propón una reforma a una ley federal mexicana (sin necesidad de saber Git) para que la comunidad la redacte y verifique en un Pull Request.
+title: "[Propuesta] "
+labels: ["propuesta-ciudadana"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa este formulario para proponer una reforma a una ley federal mexicana conforme al **artículo 71, fracción IV de la CPEUM**. No necesitas saber Git ni JSON: personas colaboradoras (y agentes conectados al MCP de Radar Normativo MX) podrán convertir tu propuesta en un Pull Request verificado contra el texto vigente.
+
+  - type: input
+    id: ley
+    attributes:
+      label: Ley federal y artículo(s) involucrados
+      description: Indica el nombre de la ley federal y, si lo conoces, el artículo o fracción a reformar.
+      placeholder: "Ejemplo: Ley Federal de Presupuesto y Responsabilidad Hacendaria, Art. 75 (auditoría de programas sociales)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoría temática
+      options:
+        - armonizacion_normativa
+        - derechos_humanos
+        - fiscal
+        - laboral
+        - ambiental
+        - transparencia_y_combate_a_la_corrupcion
+        - salud
+        - educacion
+        - economia_y_competencia
+        - justicia_y_procedimientos
+        - energia_y_movilidad
+        - tecnologia_y_datos
+        - otra
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema público o jurídico que busca resolver
+      description: Describe con claridad qué falla hoy en la ley o en su aplicación, con ejemplos verificables o enlaces oficiales.
+      placeholder: "Explica qué sucede actualmente y por qué requiere un cambio en ley federal..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cambio concreto propuesto
+      description: Describe qué debe decir la ley (o qué reglas de auditoría, transparencia, derechos u obligaciones deberían añadirse o reformarse).
+      placeholder: "Propongo reformar el artículo X para establecer que..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia, enlaces oficiales o referencias (opcional)
+      description: Enlaces a Radar Normativo MX, Diario Oficial de la Federación, tesis de la SCJN, informes de la ASF u otros documentos públicos.
+      placeholder: "https://radar-normativo.com.mx/?view=leyes&law=..."
+
+  - type: checkboxes
+    id: terminos
+    attributes:
+      label: Confirmación
+      options:
+        - label: Entiendo que esta plataforma es un espacio abierto de redacción ciudadana y no sustituye el registro formal ni la recolección de firmas ante el INE (Art. 71, fr. IV CPEUM).
+          required: true
+        - label: Acepto que mi propuesta se comparta en dominio público (CC0 1.0) para que cualquier persona pueda mejorarla y promoverla.
+          required: true

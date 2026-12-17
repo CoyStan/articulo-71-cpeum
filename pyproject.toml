@@ -1,0 +1,19 @@
+[project]
+name = "articulo-71-cpeum"
+version = "0.1.0"
+description = "Iniciativas ciudadanas de reforma legislativa federal en Mexico verificadas automaticamente contra Radar Normativo MX."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.20,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

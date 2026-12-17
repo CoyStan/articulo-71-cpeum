@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Debates y mesas de trabajo (GitHub Discussions)
+    url: https://github.com/CoyStan/articulo-71-cpeum/discussions
+    about: Discute ideas generales, constitucionalidad, recolección de firmas y prioridades legislativas antes de redactar un proyecto formal.
+  - name: Explorar leyes vigentes en Radar Normativo MX
+    url: https://radar-normativo.com.mx/
+    about: Consulta artículos, historial de reformas, citas cruzadas y enlaces verificables de las 824 leyes del registro.

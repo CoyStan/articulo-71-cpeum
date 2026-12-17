@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CoyStan/articulo-71-cpeum/schemas/iniciativa.schema.json",
+  "title": "Iniciativa Ciudadana Federal (Art. 71, fr. IV CPEUM)",
+  "description": "Esquema estricto para propuestas ciudadanas de reforma a leyes federales mexicanas verificadas contra el registro vivo de Radar Normativo MX.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "titulo",
+    "resumen",
+    "categoria",
+    "autor",
+    "ambito",
+    "fundamento",
+    "cambios"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "description": "Identificador consecutivo de 4 digitos que debe coincidir con el prefijo del directorio iniciativas/<id>-<slug>/."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80,
+      "description": "Identificador corto en minusculas y guiones que debe coincidir con el sufijo del directorio."
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 260,
+      "description": "Titulo formal del proyecto de decreto."
+    },
+    "resumen": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1200,
+      "description": "Resumen claro del problema juridico y del cambio propuesto."
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "armonizacion_normativa",
+        "derechos_humanos",
+        "fiscal",
+        "laboral",
+        "ambiental",
+        "transparencia_y_combate_a_la_corrupcion",
+        "salud",
+        "educacion",
+        "economia_y_competencia",
+        "justicia_y_procedimientos",
+        "energia_y_movilidad",
+        "tecnologia_y_datos",
+        "otra"
+      ]
+    },
+    "autor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nombre", "tipo"],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "organizacion": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "ciudadano",
+            "colectivo",
+            "organizacion_civil",
+            "academia",
+            "profesionista"
+          ]
+        }
+      }
+    },
+    "ambito": {
+      "type": "string",
+      "const": "federal"
+    },
+    "fundamento": {
+      "type": "string",
+      "const": "CPEUM Art. 71, fr. IV"
+    },
+    "cambios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "law_id",
+          "unit_id",
+          "tipo_cambio",
+          "baseline_edition_published_at",
+          "baseline_norm_sha256",
+          "texto_vigente_citado",
+          "texto_propuesto",
+          "justificacion"
+        ],
+        "properties": {
+          "law_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Identificador canonico de la ley en Radar Normativo MX."
+          },
+          "unit_id": {
+            "type": "string",
+            "pattern": "^(article|transitory):[a-z0-9._-]+$",
+            "description": "Identificador de unidad en Radar Normativo MX (por ejemplo article:47)."
+          },
+          "tipo_cambio": {
+            "type": "string",
+            "enum": ["reforma", "adicion", "derogacion"]
+          },
+          "baseline_edition_published_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Fecha YYYY-MM-DD de la edicion vigente reportada por Radar Normativo MX."
+          },
+          "baseline_norm_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Huella SHA-256 normalizada exacta del texto vigente segun /v1/resolve."
+          },
+          "texto_vigente_citado": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Texto completo vigente de la unidad citado verbatim del registro."
+          },
+          "texto_propuesto": {
+            "type": "string",
+            "description": "Texto completo propuesto tras la reforma o adicion (puede quedar vacio solo en derogacion)."
+          },
+          "justificacion": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "operaciones_impacto": {
+      "type": "array",
+      "default": [],
+      "maxItems": 4,
+      "description": "Operaciones estructurales opcionales para simular en /v1/impact de Radar Normativo MX.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "law_id", "unit_id"],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": ["repeal_article", "repeal_fraction", "insert_paragraph"]
+          },
+          "law_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "unit_id": {
+            "type": "string",
+            "pattern": "^(article|transitory):[a-z0-9._-]+$"
+          },
+          "fraction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "apartado": {
+            "type": "string",
+            "enum": ["A", "B", "C", "D"]
+          },
+          "at_ordinal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "mitigaciones_aceptadas": {
+      "type": "array",
+      "default": [],
+      "description": "Lista explicita de hallazgos de impacto estructural conocidos y atendidos por la iniciativa.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_compiler_urn",
+          "target_compiler_urn",
+          "kind",
+          "justificacion"
+        ],
+        "properties": {
+          "source_compiler_urn": {
+            "type": "string",
+            "minLength": 5
+          },
+          "target_compiler_urn": {
+            "type": "string",
+            "minLength": 5
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 3
+          },
+          "justificacion": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "cambio_relacionado": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160
+          }
+        }
+      }
+    }
+  }
+}

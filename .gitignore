@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+verification-report.md
+verification-report.json
+*.tmp
+.DS_Store

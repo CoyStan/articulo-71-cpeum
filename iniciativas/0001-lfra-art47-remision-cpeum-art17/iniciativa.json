@@ -1,0 +1,28 @@
+{
+  "id": "0001",
+  "slug": "lfra-art47-remision-cpeum-art17",
+  "titulo": "Proyecto de decreto que reforma el párrafo segundo del artículo 47 de la Ley Federal de Responsabilidad Ambiental para corregir la remisión al párrafo quinto del artículo 17 constitucional",
+  "resumen": "Corrige una remisión constitucional desfasada en el artículo 47, párrafo segundo, de la Ley Federal de Responsabilidad Ambiental. Desde la reforma constitucional publicada el 15 de septiembre de 2017, el mandato sobre mecanismos alternativos de solución de controversias pasó del párrafo cuarto al párrafo quinto del artículo 17 de la CPEUM, mientras que el párrafo cuarto regula las acciones colectivas.",
+  "categoria": "armonizacion_normativa",
+  "autor": {
+    "nombre": "Comunidad articulo-71-cpeum",
+    "github": "CoyStan",
+    "tipo": "colectivo"
+  },
+  "ambito": "federal",
+  "fundamento": "CPEUM Art. 71, fr. IV",
+  "cambios": [
+    {
+      "law_id": "ley-federal-de-responsabilidad-ambiental",
+      "unit_id": "article:47",
+      "tipo_cambio": "reforma",
+      "baseline_edition_published_at": "2025-11-14",
+      "baseline_norm_sha256": "ab4c6b042323ccb234690600451be3975375222998f7eaa11abf0850dcc41f43",
+      "texto_vigente_citado": "Toda persona tiene el derecho de resolver las controversias de carácter jurídico y social que se ocasionen por la producción de daños al ambiente, a través de vías colaborativas en las que se privilegie el diálogo y se faciliten las alternativas de solución que resulten ambiental y socialmente más positivas.\nLas personas ambientalmente responsables y los legitimados para accionar judicialmente en términos del Título Primero de esta Ley, podrán resolver los términos del conflicto producido por el daño ocasionado al ambiente, mediante los mecanismos alternativos de mediación, conciliación y los demás que sean adecuados para la solución pacífica de la controversia, de conformidad a lo previsto por esta Ley, o las disposiciones reglamentarias del párrafo cuarto del artículo 17 de la Constitución Política de los Estados Unidos Mexicanos.\nEn lo no previsto por el presente Título se aplicará supletoriamente lo dispuesto por el Código Nacional de Procedimientos Civiles y Familiares, siempre que no contravenga lo dispuesto por esta Ley.",
+      "texto_propuesto": "Toda persona tiene el derecho de resolver las controversias de carácter jurídico y social que se ocasionen por la producción de daños al ambiente, a través de vías colaborativas en las que se privilegie el diálogo y se faciliten las alternativas de solución que resulten ambiental y socialmente más positivas.\nLas personas ambientalmente responsables y los legitimados para accionar judicialmente en términos del Título Primero de esta Ley, podrán resolver los términos del conflicto producido por el daño ocasionado al ambiente, mediante los mecanismos alternativos de mediación, conciliación y los demás que sean adecuados para la solución pacífica de la controversia, de conformidad a lo previsto por esta Ley, o las disposiciones reglamentarias del párrafo quinto del artículo 17 de la Constitución Política de los Estados Unidos Mexicanos.\nEn lo no previsto por el presente Título se aplicará supletoriamente lo dispuesto por el Código Nacional de Procedimientos Civiles y Familiares, siempre que no contravenga lo dispuesto por esta Ley.",
+      "justificacion": "El 15 de septiembre de 2017 se adicionó un nuevo párrafo tercero al artículo 17 constitucional, recorriendo el orden de los párrafos subsecuentes. Con ello, el párrafo sobre mecanismos alternativos de solución de controversias pasó a ser el párrafo quinto y el párrafo cuarto quedó reservado a las acciones colectivas. Actualizar la remisión en el párrafo segundo del artículo 47 de la LFRA restituye la certeza jurídica sin alterar el alcance sustantivo de la ley."
+    }
+  ],
+  "operaciones_impacto": [],
+  "mitigaciones_aceptadas": []
+}
