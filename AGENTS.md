@@ -1,40 +1,40 @@
 # AGENTS.md
 
-Operating rules for automated agents contributing legislative initiatives, reviews, or tooling to `articulo-71-cpeum`.
+Reglas de operación para agentes y asistentes de IA que redacten, revisen o auditen iniciativas ciudadanas en `articulo-71-cpeum`.
 
-## 1. Connect to the Live Radar Normativo MX MCP Server
+## 1. Conéctate siempre al servidor MCP vivo de Radar Normativo MX
 
-This repository ships `.mcp.json` pointing to the public Streamable HTTP endpoint:
+Este repositorio incluye `.mcp.json` apuntando al endpoint público Streamable HTTP (sin clave API):
 
-- **MCP endpoint:** `https://mcp.radar-normativo.com.mx/mcp` (no API key required)
-- **REST API base:** `https://mcp.radar-normativo.com.mx` (always send a descriptive `User-Agent` header such as `articulo-71-cpeum-ci/1.0`)
+- **Endpoint MCP:** `https://mcp.radar-normativo.com.mx/mcp`
+- **API REST base:** `https://mcp.radar-normativo.com.mx` (envía siempre un encabezado `User-Agent` descriptivo, por ejemplo `articulo-71-cpeum-ci/1.0`)
 
-Never quote statutory text from memory. Every article, hash, edition date, citation, and historical diff MUST come directly from live queries against `https://mcp.radar-normativo.com.mx`.
+Nunca cites texto legal de memoria. Cada artículo, huella `norm_sha256`, fecha de edición, remisión y comparación histórica DEBE provenir de consultas en vivo a `https://mcp.radar-normativo.com.mx`.
 
-## 2. Standard Workflow to Draft a Verified Citizen Initiative
+## 2. Flujo obligatorio para redactar una iniciativa ciudadana verificada
 
-1. **Locate the statute and unit:** call `search_laws` (filter `level: "federal"`) and `search_text` or `resolve_urn` (`include_hashes: true`).
-2. **Inspect historical context and citations:**
-   - Call `list_editions` and `compare_units` when fixing shifted references or explaining legislative history.
-   - Call `citations_to` and `citations_from` (`limit: 20`) to map incoming and outgoing statutory dependencies.
-3. **Simulate structural changes:** if the reform repeals an article, repeals a fraction, or inserts a paragraph, call `check_reform_impact` (`/v1/impact`) and copy the exact `operaciones_impacto` entries into `iniciativa.json`.
-   - If `verdict != "clean"`, either expand the bill to update every affected downstream article or document each explicitly accepted impact in `mitigaciones_aceptadas`.
-4. **Create the initiative directory `iniciativas/<NNNN>-<slug>/`:**
-   - `iniciativa.json`: must strictly conform to `schemas/iniciativa.schema.json`. Copy `body_text` verbatim into `texto_vigente_citado`, `norm_sha256` into `baseline_norm_sha256`, and `sources[0].edition_published_at` into `baseline_edition_published_at`.
-   - `README.md`: must include `## Exposición de Motivos`, `## Cuadro Comparativo`, `## Artículos Transitorios`, and `## Aviso legal`, using clickable Markdown links to `radar_url` for every cited provision.
-5. **Run the fail-closed verifier and test suite locally before opening a PR:**
+1. **Ubica la ley federal y el artículo exacto:** llama a `search_laws` (filtrando `level: "federal"`), `search_text` o `resolve_urn` (`include_hashes: true`).
+2. **Revisa historial y dependencias:**
+   - Usa `list_editions` y `compare_units` para documentar el origen histórico de la reforma o el desplazamiento de párrafos.
+   - Usa `citations_to` y `citations_from` (`limit: 20`) para mapear qué leyes citan o son citadas por el artículo reformado.
+3. **Simula impactos estructurales:** si la iniciativa deroga artículos, deroga fracciones o inserta párrafos, ejecuta `check_reform_impact` (`/v1/impact`) e incluye exactamente esas operaciones en `operaciones_impacto` dentro de `iniciativa.json`.
+   - Si `verdict != "clean"`, amplía el proyecto para armonizar cada artículo dependiente o justifica explícitamente cada hallazgo en `mitigaciones_aceptadas`.
+4. **Crea la carpeta `iniciativas/<NNNN>-<slug>/`:**
+   - `iniciativa.json`: debe cumplir estrictamente `schemas/iniciativa.schema.json`. Copia literalmente `body_text` en `texto_vigente_citado`, `norm_sha256` en `baseline_norm_sha256` y `sources[0].edition_published_at` en `baseline_edition_published_at`.
+   - `README.md`: escrito en español claro para la ciudadanía mexicana, con los cuatro apartados obligatorios (`## Exposición de Motivos`, `## Cuadro Comparativo`, `## Artículos Transitorios` y `## Aviso legal`) y enlaces clicables `radar_url` para cada disposición citada.
+5. **Ejecuta el verificador y las pruebas antes de abrir un Pull Request:**
    ```bash
    python scripts/verify_iniciativa.py iniciativas/<NNNN>-<slug>/
    pytest -v
    ```
 
-## 3. Hard Guardrails
+## 3. Reglas estrictas (fallo cerrado)
 
-- **Fail closed:** never bypass schema checks, hash checks, or `/v1/impact` findings. Never fabricate `norm_sha256` values or mock laws.
-- **Federal scope:** initiatives in this repository target federal statutes under `CPEUM Art. 71, fr. IV` (`ambito: "federal"`).
-- **Legal boundaries:** clearly state in every draft that automated verification operates on dated copies and is not legal advice, a compliance ruling, or a certification of vigencia.
-- **Formatting and hygiene:**
-  - Keep prose clear, factual, and non-partisan.
-  - Cite clickable `radar_url` Markdown links for human readers (show SHA-256 hashes only in structured metadata or verification tables).
-  - Keep commit messages concise and free of automated attribution trailers.
-  - Do not use em-dashes in documentation or commit messages; use colons, commas, or parentheses instead.
+- **Cero datos sintéticos o inventados:** nunca inventes huellas `norm_sha256`, fechas de edición ni artículos inexistentes, ni desactives las verificaciones de esquema, hash o `/v1/impact`.
+- **Ámbito federal:** las iniciativas de este repositorio corresponden a ordenamientos federales conforme al `Art. 71, fr. IV CPEUM` (`ambito: "federal"`).
+- **Límites legales:** incluye siempre el aviso de que la verificación automática opera sobre copias fechadas del registro de Radar Normativo MX y no constituye asesoría legal, dictamen de cumplimiento ni certificación de vigencia oficial.
+- **Estilo e higiene:**
+  - Prioriza el español claro, objetivo y apartidista pensado para ciudadanas y ciudadanos en México.
+  - Para lectores humanos, cita `radar_url` como enlace Markdown clicable (reserva las huellas SHA-256 para los metadatos JSON y las tablas de verificación).
+  - Mantén los mensajes de commit concisos y sin atribuciones automáticas.
+  - No uses rayas largas (em-dash) en documentación ni commits; usa dos puntos, comas o paréntesis.
