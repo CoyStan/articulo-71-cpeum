@@ -1,0 +1,28 @@
+{
+  "id": "0002",
+  "slug": "precipicio-salarial-lss-art36",
+  "titulo": "Proyecto de decreto por el que se reforma el artículo 36 de la Ley del Seguro Social, para dar certidumbre salarial mediante la graduación de la porción de cuota obrera que cubre el patrón entre uno y uno punto uno cinco veces el salario mínimo",
+  "resumen": "En un centavo por arriba del salario mínimo, el trabajador pierde de golpe la cobertura patronal de la cuota obrera (artículo 36 de la Ley del Seguro Social), gatilla la retención plena de ISR (artículo 96, párrafo primero, de la Ley del Impuesto sobre la Renta) y enfrenta el tope del Subsidio para el Empleo. Con parámetros de 2026, las caídas de bolsillo documentadas son de 369.17 pesos al mes en zona general, 1,455.04 en la franja fronteriza y 535.64 en el escalón del subsidio. La iniciativa reforma el artículo 36 de la Ley del Seguro Social para conservar la cobertura patronal íntegra en el salario mínimo exacto y graduarla linealmente a cargo del trabajador entre uno y uno punto uno cinco veces el salario mínimo, expresada en múltiplos de éste y sin pesos fijos ni UMA, en coordinación con un anteproyecto de decreto del Subsidio para el Empleo (Código Fiscal de la Federación, artículo 39, fracción III) autoindexado en dos tramos. Elimina los precipicios identificados sin trabajadores perdedores, sin erogaciones federales (Opción 1, Cláusula A) y sin pérdida de recaudación para el IMSS.",
+  "categoria": "laboral",
+  "autor": {
+    "nombre": "Comunidad articulo-71-cpeum",
+    "github": "CoyStan",
+    "tipo": "colectivo"
+  },
+  "ambito": "federal",
+  "fundamento": "CPEUM Art. 71, fr. IV",
+  "cambios": [
+    {
+      "law_id": "lss",
+      "unit_id": "article:36",
+      "tipo_cambio": "reforma",
+      "baseline_edition_published_at": "2026-01-15",
+      "baseline_norm_sha256": "95e0b1d540efc6395e638d08f161995761c7772d6536054e62910bb185636f97",
+      "texto_vigente_citado": "Corresponde al patrón pagar íntegramente la cuota señalada para los trabajadores, en los casos en que éstos perciban como cuota diaria el salario mínimo.",
+      "texto_propuesto": "Corresponde al patrón pagar íntegramente la cuota señalada para los trabajadores, en los casos en que éstos perciban como cuota diaria el salario mínimo. Tratándose de trabajadores cuya cuota diaria sea superior al salario mínimo general vigente en la zona geográfica de prestación de sus servicios e inferior o igual a un punto uno cinco veces dicho salario mínimo, el patrón pagará la porción de la cuota señalada que no resulte a cargo del trabajador. En dichos casos, la porción de la cuota señalada a cargo del trabajador será la que resulte de multiplicar el importe de dicha cuota por el cociente que se obtenga de dividir el excedente de la cuota diaria del trabajador sobre el salario mínimo general vigente en la zona geográfica de prestación de sus servicios, entre cero punto uno cinco veces dicho salario mínimo.",
+      "justificacion": "El párrafo único del artículo 36 de la Ley del Seguro Social ordena al patrón cubrir íntegramente la cuota de los trabajadores que perciban como cuota diaria el salario mínimo y guarda silencio para salarios apenas superiores, de modo que en un centavo por arriba del mínimo el trabajador asume de golpe la cuota obrera completa. Con los parámetros legales de 2026 documentados en la Nota de Política Pública Precipicio Salarial 2026 y Reforma en Dos Pasos (diciembre de 2026), un aumento de un centavo reproduce caídas de bolsillo de 369.17 pesos mensuales en zona general y de 1,455.04 pesos en la franja fronteriza. El texto propuesto conserva la cobertura patronal íntegra en el salario mínimo exacto y la gradúa linealmente hasta desaparecer en uno punto uno cinco veces dicho salario, umbral anterior al quiebre de uno punto dos dos veces donde se ancla el Subsidio para el Empleo, para no apilar tasas. La regla se expresa exclusivamente en múltiplos del salario mínimo (sin pesos fijos ni UMA), de manera que se autoajusta ante cada revisión salarial. El análisis de impacto estructural ejecutado en vivo contra /v1/impact de Radar Normativo MX el 18 de diciembre de 2026, mediante la operación estructural más restrictiva soportada por esa herramienta (inserción del texto propuesto como segundo párrafo, caso más cargado que la sustitución de texto aquí propuesta), arrojó veredicto clean: cero hallazgos, cero párrafos desplazados y cero citas activas entrantes o salientes sobre el artículo (recibo rcpt:19bacd1c80840825, resumen imp:ecdf05e1d9450024)."
+    }
+  ],
+  "operaciones_impacto": [],
+  "mitigaciones_aceptadas": []
+}
